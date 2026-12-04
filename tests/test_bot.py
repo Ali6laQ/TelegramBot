@@ -52,6 +52,21 @@ class TestUrlExtraction(unittest.TestCase):
             assert link is not None
             self.assertEqual(link.platform, "tiktok")
 
+    def test_twitter_variants(self) -> None:
+        cases = [
+            "https://x.com/user/status/1234567890123456789",
+            "https://www.twitter.com/user/status/1234567890123456789",
+            "شوف التغريدة https://mobile.x.com/user/status/1234567890123456789?s=20!",
+            "https://m.twitter.com/user/status/1234567890123456789",
+        ]
+        for text in cases:
+            link = extract_supported_link(text)
+            self.assertIsNotNone(link, f"Failed for: {text}")
+            assert link is not None
+            self.assertEqual(link.platform, "twitter")
+            self.assertEqual(link.label, "تويتر (X)")
+            self.assertFalse(link.url.endswith("!"))
+
     def test_unsupported_links(self) -> None:
         self.assertIsNone(extract_supported_link("https://example.com/video.mp4"))
         self.assertIsNone(extract_supported_link("مرحبا كيف حالك"))

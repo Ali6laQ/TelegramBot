@@ -32,10 +32,22 @@ TIKTOK_HOSTS = {
     "vt.tiktok.com",
 }
 
+TWITTER_HOSTS = {
+    "twitter.com",
+    "www.twitter.com",
+    "m.twitter.com",
+    "mobile.twitter.com",
+    "x.com",
+    "www.x.com",
+    "m.x.com",
+    "mobile.x.com",
+}
+
 PLATFORM_LABELS = {
     "youtube": "يوتيوب",
     "instagram": "إنستقرام",
     "tiktok": "تيك توك",
+    "twitter": "تويتر (X)",
 }
 
 
@@ -62,6 +74,8 @@ def detect_platform(url: str) -> str | None:
         return "instagram"
     if host in TIKTOK_HOSTS or host.endswith(".tiktok.com"):
         return "tiktok"
+    if host in TWITTER_HOSTS or host.endswith(".twitter.com") or host.endswith(".x.com"):
+        return "twitter"
     return None
 
 
